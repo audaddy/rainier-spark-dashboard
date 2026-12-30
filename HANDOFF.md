@@ -101,30 +101,15 @@ work much better:
 it'll get truncated and the model will hallucinate the rest. Find the one array or one
 card you're changing and paste just that.
 
-**(b) Prime it first.** Paste this at the top of a new conversation before you paste
-any code:
-
-```
-You're helping me edit a public US Air Force innovation dashboard. Constraints:
-
-- It's ONE static HTML file. Alpine.js for interactivity, precompiled Tailwind for
-  styles. No React, no build step, no frameworks. Don't suggest adding any.
-- Tailwind is PRECOMPILED. Never suggest the Tailwind CDN script tag.
-- All content lives in a JS object called dashboard(). I'll paste the relevant array.
-- Some fields render as raw HTML (bullets, impact). In those, "&" must be written
-  "&amp;" and <b> tags are allowed. Calendar/timeline events are the opposite — they
-  get escaped automatically, so write a plain "&" there.
-- Lists are rendered with Alpine x-for. Keys must be unique or rows silently vanish.
-- It's a PUBLIC government site held to WCAG 2.2 AA. Don't reduce color contrast,
-  don't remove focus outlines, don't nest a button inside a clickable card.
-- Accuracy matters more than polish. Never write a completed-achievement claim unless
-  I've told you it actually happened. Forecasts go in a "next" or "goal" field.
-
-Give me back the edited snippet only, in the same style and formatting as what I pasted.
-Don't reformat or "clean up" surrounding code.
-```
+**(b) Prime it first.** Open **[`MODEL-BRIEF.md`](MODEL-BRIEF.md)** and paste the whole
+thing as the first message in a new conversation, before any code. It gives the model
+the architecture, the exact formatting conventions of this file, the escaping rules,
+and the accuracy guardrails — so what comes back is something you can commit instead of
+something you have to reformat.
 
 Then paste your snippet and say what you want changed.
+
+You only need to do this once per conversation, not per message.
 
 **(c) Check what comes back.** Both models will occasionally reformat things you didn't
 ask about, convert quote styles, or helpfully "modernize" code. Diff it against what

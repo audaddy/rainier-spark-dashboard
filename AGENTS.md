@@ -92,12 +92,15 @@ fine. Just don't hand-edit the compiled file.
 3. **`css/tailwind.css` is generated.** Edit `tailwind.config.js` (tokens) or
    `src/tailwind.css` (directives) instead, then rebuild.
 
-4. **Escape `&` in fields that render through `x-html`.** These render as HTML, so
-   `<b>` works but a bare `&` is invalid: `bullets`, `impact`, and the detail-modal
-   text. Write `&amp;`.
-   **The exception is `timeline` events** — those go through `fmtEvent()`, which
-   escapes for you, so write a literal `&` there. Getting this backwards produces a
-   visible `&amp;` on the page.
+4. **Escape `&` in the two fields that render through `x-html`.** Exactly two render as
+   HTML — **`bullets`** and **`detail.impact`**. In those, `<b>` works and a bare `&`
+   must be written `&amp;`.
+   Everything else — `title`, `sub`, `eyebrow`, `metrics`, `detail.problem`,
+   `detail.solution`, `milestones[].e`, `sif.what`, bios — renders through `x-text` and
+   escapes itself, so write a **plain `&`**; an `&amp;` there shows on the page as the
+   literal five characters. **`timeline` events** go through `fmtEvent()`, which also
+   escapes, so they take a plain `&` too. Getting this backwards is the most common
+   visible bug in this repo.
 
 5. **`x-for` keys must be unique.** `:key` on a duplicated value throws an uncaught
    TypeError and silently drops rows. Milestone lists repeat dates ("MAY 2026" twice),
